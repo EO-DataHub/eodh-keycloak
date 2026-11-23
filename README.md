@@ -97,6 +97,29 @@ applied by hand; the steps are in the
 [eodhp-argocd-deployment](https://github.com/EO-DataHub/eodhp-argocd-deployment)
 Keycloak README (`apps/keycloak/README.md`).
 
+## Passkeys
+
+Passkeys are an extra way to sign in to an account that already exists; they
+do not replace the identity providers and there is no passkey-only sign-up. A
+passkey is a credential on the same Keycloak user, so the user ID, roles and
+linked providers are unchanged whichever way the user signs in.
+
+They are switched on per realm under *Authentication > Policies > WebAuthn
+Passwordless Policy*: set *Enable Passkeys* on, *Require discoverable
+credential* to Yes and *User verification requirement* to Required.
+`test-realm.json` has these settings (`webAuthnPolicyPasswordless*`). With them
+on, the login theme shows a *Sign in with Passkey* button; with them off the
+page is unchanged.
+
+A signed-in user adds a passkey through the `webauthn-register-passwordless`
+required action, which is enabled by default. An app starts it by sending the
+user to the authorization endpoint with `kc_action=webauthn-register-passwordless`.
+
+A passkey is bound to the Keycloak hostname, so each environment has its own
+and they stop working if the hostname changes. A passkey also keeps working
+after the user loses access to the identity provider they first signed in
+with, so disable the Keycloak user to remove someone's access.
+
 ## Releasing
 
 CI (`.github/workflows/publish.yaml`) builds the image and publishes it to the

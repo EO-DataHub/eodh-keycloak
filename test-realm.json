@@ -12,6 +12,10 @@
     "REGISTER"
   ],
   "adminEventsEnabled": false,
+  "webAuthnPolicyPasswordlessRpEntityName": "EO DataHub",
+  "webAuthnPolicyPasswordlessRequireResidentKey": "Yes",
+  "webAuthnPolicyPasswordlessUserVerificationRequirement": "required",
+  "webAuthnPolicyPasswordlessPasskeysEnabled": true,
   "roles": {
     "realm": [
       {
