@@ -12,7 +12,7 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 
 ARG THEME_REPO=https://github.com/EO-DataHub/keycloakify-starter.git
-ARG THEME_REF=10f7c5be515a37d1438e4174d5a759ad8f2f6d4a
+ARG THEME_REF=944263f53f59754809e9eb6e044ff3ab585f2d2a
 
 WORKDIR /theme
 RUN git init -q . \
