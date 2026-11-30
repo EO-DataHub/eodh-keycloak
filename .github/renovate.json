@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["github>EO-DataHub/github-actions//renovate.json5"],
+  "packageRules": [
+    {
+      "description": "The Keycloak image and the Keycloak Maven artifacts must match, and upgrades are tried on test first",
+      "matchPackageNames": ["quay.io/keycloak/keycloak", "org.keycloak:*"],
+      "groupName": "keycloak",
+      "automerge": false
+    }
+  ]
+}
