@@ -97,6 +97,71 @@ applied by hand; the steps are in the
 [eodhp-argocd-deployment](https://github.com/EO-DataHub/eodhp-argocd-deployment)
 Keycloak README (`apps/keycloak/README.md`).
 
+## Passkeys
+
+Passkeys are an extra way to sign in to an account that already exists; they
+do not replace the identity providers and there is no passkey-only sign-up. A
+passkey is a credential on the same Keycloak user, so the user ID, roles and
+linked providers are unchanged whichever way the user signs in.
+
+They are switched on per realm under *Authentication > Policies > WebAuthn
+Passwordless Policy*: set *Enable Passkeys* on, *Require discoverable
+credential* to Yes, *Discoverable credential* to Required and *User
+verification requirement* to Required. Keycloak marks *Require discoverable
+credential* as deprecated, but the theme's passkey registration page reads only
+that option. With only the newer one set, some authenticators create
+credentials that are not discoverable, and the *Sign in with Passkey* button
+cannot use those.
+`test-realm.json` has these settings (`webAuthnPolicyPasswordless*`). With them
+on, the login theme shows a *Sign in with Passkey* button; with them off the
+page is unchanged.
+
+Users add a passkey in the account console (`/realms/<realm>/account`) under
+*Account security > Signing in*, with *Set up Passkey*. Keycloak lists passkeys
+there while passkeys are on, because the Username Password Form in the default
+browser flow then offers them. The page runs the
+`webauthn-register-passwordless` required action, which is enabled by default;
+an app can start the same action by sending the user to the authorization
+endpoint with `kc_action=webauthn-register-passwordless`.
+
+With the relying party ID left empty, the default, a passkey is bound to the
+Keycloak hostname, so each environment has its own and they stop working if the
+hostname changes. How to remove someone's access is in the
+eodhp-argocd-deployment Keycloak README.
+
+### Passkey prompt
+
+The `eodh-setup-prompt` required action asks users without a passkey to add
+one after they sign in, with *Add a passkey*, *Not now* and *Don't ask again*.
+*Add a passkey* opens the usual setup page, with a *Cancel* button that
+continues the sign-in. The prompt appears only after an interactive browser
+sign-in, including sign-ins through Google, Microsoft or GitHub, and only while
+passkeys and the `webauthn-register-passwordless` action are on. It never
+appears for the password grant, `prompt=none`, SSO into another app, links in
+emails such as execute-actions, or an app-initiated action such as *Set up
+Passkey* in the account console. The page
+is in the login theme, so the realm must use it.
+
+It is off until it is registered in a realm: *Authentication > Required
+actions*, or `POST /admin/realms/<realm>/authentication/register-required-action`
+with `{"providerId": "eodh-setup-prompt", "name": "EODH setup prompt"}`.
+Registering enables it, after all other required actions; keep it last. Its config (the gear
+icon, or `PUT .../required-actions/eodh-setup-prompt/config`):
+
+- `role`: only prompt users with this role. Empty prompts everyone.
+- `skipMode`: `always` (default) offers *Not now* and *Don't ask again*;
+  `until` offers only *Not now*, up to and including the `skipUntil` date
+  (`YYYY-MM-DD`, UTC); `never` offers only *Add a passkey*. Users can still
+  cancel on the setup page, so in `never` mode they are asked at every sign-in.
+- `snoozeDays`: how long *Not now* lasts, 30 by default.
+
+*Not now* sets `passkeyPromptSnoozedUntil` (milliseconds since the epoch) and
+*Don't ask again* sets `passkeyPromptDeclined` to `true`. `until` mode ignores
+`passkeyPromptDeclined`, and snoozes too once the date has passed. `never` mode
+ignores both. Declare both attributes in the user profile so that only admins
+can view and edit them; to show someone the prompt again, an admin clears the
+attribute on their user. `test-realm.json` does this and registers the action.
+
 ## Releasing
 
 CI (`.github/workflows/publish.yaml`) builds the image and publishes it to the
