@@ -106,10 +106,10 @@ linked providers are unchanged whichever way the user signs in.
 
 They are switched on per realm under *Authentication > Policies > WebAuthn
 Passwordless Policy*: set *Enable Passkeys* on, *Require discoverable
-credential* to Yes and *User verification requirement* to Required. Keycloak
-marks *Require discoverable credential* as deprecated in favour of
-*Discoverable credential*, but the theme's passkey registration page reads only
-the older option. With only the newer one set, some authenticators create
+credential* to Yes, *Discoverable credential* to Required and *User
+verification requirement* to Required. Keycloak marks *Require discoverable
+credential* as deprecated, but the theme's passkey registration page reads only
+that option. With only the newer one set, some authenticators create
 credentials that are not discoverable, and the *Sign in with Passkey* button
 cannot use those.
 `test-realm.json` has these settings (`webAuthnPolicyPasswordless*`). With them

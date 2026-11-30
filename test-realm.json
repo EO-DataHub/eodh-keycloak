@@ -17,6 +17,7 @@
   },
   "webAuthnPolicyPasswordlessRpEntityName": "EO DataHub",
   "webAuthnPolicyPasswordlessRequireResidentKey": "Yes",
+  "webAuthnPolicyPasswordlessResidentKey": "required",
   "webAuthnPolicyPasswordlessUserVerificationRequirement": "required",
   "webAuthnPolicyPasswordlessPasskeysEnabled": true,
   "roles": {
