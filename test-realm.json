@@ -12,6 +12,9 @@
     "REGISTER"
   ],
   "adminEventsEnabled": false,
+  "attributes": {
+    "CreateDefaultClientScopes": "true"
+  },
   "webAuthnPolicyPasswordlessRpEntityName": "EO DataHub",
   "webAuthnPolicyPasswordlessRequireResidentKey": "Yes",
   "webAuthnPolicyPasswordlessUserVerificationRequirement": "required",
@@ -80,29 +83,6 @@
     }
   ],
   "clientScopes": [
-    {
-      "name": "kc-admin-api",
-      "description": "Grants access to the Keycloak Admin REST API by adding its required audience to the token",
-      "protocol": "openid-connect",
-      "attributes": {
-        "include.in.token.scope": "true",
-        "display.on.consent.screen": "false",
-        "consent.screen.text": ""
-      },
-      "protocolMappers": [
-        {
-          "name": "admin-api-audience",
-          "protocol": "openid-connect",
-          "protocolMapper": "oidc-admin-api-audience-mapper",
-          "consentRequired": false,
-          "config": {
-            "access.token.claim": "true",
-            "introspection.token.claim": "true",
-            "lightweight.claim": "true"
-          }
-        }
-      ]
-    },
     {
       "name": "workspace",
       "description": "",
@@ -261,30 +241,12 @@
           }
         }
       ]
-    },
-    {
-      "name": "offline_access",
-      "description": "OpenID Connect built-in scope: offline_access",
-      "protocol": "openid-connect",
-      "attributes": {
-        "consent.screen.text": "${offlineAccessScopeConsentText}",
-        "display.on.consent.screen": "true"
-      }
     }
   ],
   "defaultOptionalClientScopes": [
-    "offline_access",
     "user_service",
     "workspaces",
     "workspace"
-  ],
-  "scopeMappings": [
-    {
-      "clientScope": "offline_access",
-      "roles": [
-        "offline_access"
-      ]
-    }
   ],
   "clientScopeMappings": {
     "realm-management": [
@@ -313,6 +275,7 @@
       "email": "user@test.com",
       "emailVerified": true,
       "realmRoles": [
+        "default-roles-test",
         "offline_access"
       ]
     },
@@ -330,6 +293,7 @@
       "email": "user2@test.com",
       "emailVerified": true,
       "realmRoles": [
+        "default-roles-test",
         "offline_access"
       ]
     },
