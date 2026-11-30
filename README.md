@@ -106,19 +106,27 @@ linked providers are unchanged whichever way the user signs in.
 
 They are switched on per realm under *Authentication > Policies > WebAuthn
 Passwordless Policy*: set *Enable Passkeys* on, *Require discoverable
-credential* to Yes and *User verification requirement* to Required.
+credential* to Yes and *User verification requirement* to Required. Keycloak
+marks *Require discoverable credential* as deprecated in favour of
+*Discoverable credential*, but the theme's passkey registration page reads only
+the older option. With only the newer one set, some authenticators create
+credentials that are not discoverable, and the *Sign in with Passkey* button
+cannot use those.
 `test-realm.json` has these settings (`webAuthnPolicyPasswordless*`). With them
 on, the login theme shows a *Sign in with Passkey* button; with them off the
 page is unchanged.
 
-A signed-in user adds a passkey through the `webauthn-register-passwordless`
-required action, which is enabled by default. An app starts it by sending the
-user to the authorization endpoint with `kc_action=webauthn-register-passwordless`.
+Users add a passkey in the account console (`/realms/<realm>/account`) under
+*Account security > Signing in*, with *Set up Passkey*. Keycloak lists passkeys
+there only while passkeys are on and an enabled authentication flow contains the
+Username Password Form, as the default browser flow does. The page runs the
+`webauthn-register-passwordless` required action, which is enabled by default;
+an app can start the same action by sending the user to the authorization
+endpoint with `kc_action=webauthn-register-passwordless`.
 
 A passkey is bound to the Keycloak hostname, so each environment has its own
-and they stop working if the hostname changes. A passkey also keeps working
-after the user loses access to the identity provider they first signed in
-with, so disable the Keycloak user to remove someone's access.
+and they stop working if the hostname changes. How to remove someone's access is
+in the eodhp-argocd-deployment Keycloak README.
 
 ## Releasing
 
