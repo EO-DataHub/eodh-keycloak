@@ -23,7 +23,7 @@ RUN git init -q . \
 RUN npm ci --no-audit --no-fund
 RUN npm run build-keycloak-theme
 
-FROM quay.io/keycloak/keycloak:26.8.2
+FROM quay.io/keycloak/keycloak:26.8.3
 
 USER root
 
